@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuition Pricing & Rates | Preschool – teaching, educate & caring</title>
+  <meta name="description"
+    content="Professional Preschool activities, comprehensive early learning curriculums, after-school care, and meal plan pricing at the Play School & Nursery Admission Portal.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark-mode.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <style>
+    /* FAQ Accordion Styling */
+    .faq-section {
+      padding: calc(var(--spacing) * 12) 8%;
+      background: var(--bg-light);
+      position: relative;
+    }
+    .faq-container {
+      max-width: 800px;
+      margin: 48px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    .faq-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .faq-question {
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      user-select: none;
+    }
+    .faq-question i {
+      color: var(--accent);
+      transition: transform 0.3s ease;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+      padding: 0 24px;
+      color: #555555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      border-top: 1px solid transparent;
+      text-align: left;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 250px;
+      padding: 20px 24px 24px;
+      border-top-color: rgba(0, 0, 0, 0.05);
+    }
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+    
+    /* Dark mode support for FAQ */
+    body.dark-mode .faq-section {
+      background-color: var(--bg-dark);
+    }
+    body.dark-mode .faq-item {
+      background-color: #1E1E1E !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    }
+    body.dark-mode .faq-question {
+      color: var(--white) !important;
+    }
+    body.dark-mode .faq-answer {
+      color: #ccc !important;
+    }
+    body.dark-mode .faq-item.active .faq-answer {
+      border-top-color: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo-container"
+        style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <img src="assets/images/brand_logo.svg" alt="Brand Logo" style="height: 40px; width: auto; border-radius: 8px;">
+        <span class="brand-name">Preschool</span>
+      </a>
+    </div>
+    <nav class="header-center">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="home2.html" class="nav-link">Home 2</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Curriculum</a></li>
+        <li><a href="pricing.html" class="nav-link active">Admissions</a></li>
+        <li><a href="workshops.html" class="nav-link">Events</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <a href="dashboard.html" class="icon-btn" title="Dashboard"><i class="fas fa-th-large"></i></a>
+      <button class="icon-btn" id="rtl-toggle" title="Toggle RTL">RTL</button>
+      <button class="icon-btn" id="theme-toggle" title="Toggle Theme"><i class="fas fa-moon theme-icon"></i></button>
+      <a href="login.html" class="btn btn-primary btn-login">Login</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="overlay"></div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="home2.html" class="nav-link">Home 2</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="services.html" class="nav-link">Curriculum</a>
+    <a href="pricing.html" class="nav-link active">Admissions</a>
+    <a href="workshops.html" class="nav-link">Events</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <hr style="border-color:rgba(255,255,255,.15);">
+    <div class="mobile-controls-row">
+        <a href="dashboard.html" class="icon-btn" title="Dashboard"><i class="fas fa-th-large"></i></a>
+        <button class="icon-btn" id="mobile-rtl-toggle">RTL</button>
+        <button class="icon-btn" id="mobile-theme-toggle"><i class="fas fa-moon theme-icon"></i></button>
+    </div>
+    <a href="login.html" class="btn btn-primary" style="margin-top:8px;">Login</a>
+  </div>
+
+  <main>
+
+    <!-- Page Hero -->
+    <div class="page-hero services"
+      style="background-image: url('assets/images/img6.png');">
+      <h1>Admissions Rates & Classes</h1>
+      <p>Professional educators, play-based lessons, and transparent tuition rates.</p>
+    </div>
+
+    <!-- Teaching & Play Programs Section -->
+    <section class="animate-on-scroll">
+      <h2>Teaching & Play Programs</h2>
+      <p class="section-subheading">Experience the best in preschool care and professional early childhood activities from our master educators.</p>
+      
+      <div class="pricing-dark-grid">
+        <!-- Program 1 -->
+        <div class="pricing-dark-card fade-in">
+          <h3>Preschool Activities Program</h3>
+          <div class="price">$150<span>/3-hour session</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Learn social & childcare skills</li>
+            <li><i class="fas fa-check-circle"></i> Art & craft skills</li>
+            <li><i class="fas fa-check-circle"></i> Professional learning tools</li>
+            <li><i class="fas fa-check-circle"></i> Take-home activity kit included</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;">Book Session</a>
+        </div>
+
+        <!-- Program 2 (Featured) -->
+        <div class="pricing-dark-card featured fade-in">
+          <div class="learning-badge">PRIMIUM</div>
+          <h3>Advanced Learning & Arts Course</h3>
+          <div class="price">$290<span>/full-day class</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Hands-on arts and crafts</li>
+            <li><i class="fas fa-check-circle"></i> Creative application techniques</li>
+            <li><i class="fas fa-check-circle"></i> Playground safety checks</li>
+            <li><i class="fas fa-check-circle"></i> Learning & skill building</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;">Enroll Now</a>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="pricing-dark-card fade-in">
+          <h3>Master Teacher Class</h3>
+          <div class="price">$850<span>/3-day course</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Design your own curriculum</li>
+            <li><i class="fas fa-check-circle"></i> 1-on-1 hand instruction</li>
+            <li><i class="fas fa-check-circle"></i> Participate in fun art & crafts sessions</li>
+            <li><i class="fas fa-check-circle"></i> Walk away with your child's learning portfolio</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;">Apply Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tuition Pricing Grid -->
+    <section class="pricing-dark-section animate-on-scroll">
+      <h2>Preschool & Nursery Tuition Fees</h2>
+      <p class="section-subheading">Transparent rates with no surprises. From nursery care to pre-k learning, we've got you covered.</p>
+
+      <div class="pricing-dark-grid">
+        <!-- Tier 1 -->
+        <div class="pricing-dark-card fade-in">
+          <h3>Social Skills</h3>
+          <div class="price">$45<span>/session</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Nursery care for toddlers $45</li>
+            <li><i class="fas fa-check-circle"></i> Conflict resolution coaching from $75</li>
+            <li><i class="fas fa-check-circle"></i> Behavioral coaching sessions from $90</li>
+            <li><i class="fas fa-check-circle"></i> Creative play and learning</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;">Book educate</a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="pricing-dark-card featured fade-in">
+          <div class="learning-badge">POPULAR</div>
+          <h3>Early Development Program</h3>
+          <div class="price">$85<span>/day</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> after-school care from $85</li>
+            <li><i class="fas fa-check-circle"></i> Sensory play and social skills</li>
+            <li><i class="fas fa-check-circle"></i> Advanced learning sessions $150</li>
+            <li><i class="fas fa-check-circle"></i> Developmental programs $110</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;">Get Estimate</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-dark-card fade-in">
+          <h3>Special Services</h3>
+          <div class="price">$180<span>/child</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Full child enrollment applications $180</li>
+            <li><i class="fas fa-check-circle"></i> Late pick-up fee: $65</li>
+            <li><i class="fas fa-check-circle"></i> Advanced child coaching: $65</li>
+            <li><i class="fas fa-check-circle"></i> High quality care & guidance</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;">Request Quote</a>
+        </div>
+      </div>
+
+      <!-- Tuition Estimator Inside Dark Section -->
+      <div class="pricing-dark-calc-wrapper fade-in">
+        <h3 style="text-align:center;">Interactive Tuition Estimator</h3>
+        <p style="text-align:center; font-size:0.92rem; margin-bottom:24px;">Select your parameters to get a quick estimate on your tuition.</p>
+        <form id="price-calc">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px;">
+            <div class="form-group">
+              <label for="child-type">Age Group</label>
+              <select id="child-type">
+                <option value="">-- Select Age Group --</option>
+                <option value="30">Infant / Toddler Care (+$30)</option>
+                <option value="50">Preschool / Kindergarten Care (+$50)</option>
+                <option value="35">Toddler Half-Day Program (+$35)</option>
+                <option value="70">Pre-K Full-Day Program (+$70)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="care-type">Care Schedule</label>
+              <select id="care-type">
+                <option value="">-- Select Service --</option>
+                <option value="45">Nursery Activities (+$45)</option>
+                <option value="85">Extracurricular Art Supplies (+$85)</option>
+                <option value="150">Extended Care Program (+$150)</option>
+                <option value="110">Weekend Care (+$110)</option>
+                <option value="180">Full Time Care (+$180)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="extra">Add-on Services</label>
+              <select id="extra">
+                <option value="">-- None (+$0) --</option>
+                <option value="30">Specialized Activities (+$30)</option>
+                <option value="60">Advanced Coaching Reinforcement (+$60)</option>
+                <option value="80">Rush Service (24-Hour Turnaround) (+$80)</option>
+              </select>
+            </div>
+          </div>
+        </form>
+        <div class="calc-result">
+          <div style="font-size:0.9rem; opacity:0.8; margin-bottom:5px;">Estimated Total</div>
+          <div class="price" id="calc-result">$0</div>
+          <div style="font-size:0.75rem; opacity:0.8; margin-top:5px;">*Final quote provided after meeting with our admissions director.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="faq-section animate-on-scroll">
+      <h2>Frequently Asked Questions</h2>
+      <p class="section-subheading">Common questions about our professional preschool programs and schedules.</p>
+      
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <span>How do you handle anxious children?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Early childhood is a critical time for brain development. We place a strong emphasis on foundational skills in our custom-designed classrooms to extract 100% of your child's potential. Providing a supportive environment will build confidence, leading to strong social skills, emotional intelligence, and eventual academic success.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <span>Can you customize learning plans and activities?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Yes. Our certified educators hand-craft daily activities to match standard and custom learning styles. We also perform developmental assessments for older children. While absolute progress can depend on the age of the child, we pride ourselves on making education virtually seamless and emotionally supportive.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <span>Do you accommodate both Half-Day and Full-Day schedules?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Absolutely. We offer high-quality half-day programs for younger children, and premium full-day schedules for older groups. It is critical to maintain structured routines because consistency helps build independence and security. Our teachers track daily progress carefully to ensure age-appropriate activities are provided.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <span>What is your typical turnaround time?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Our Half-Day Program turnaround is 2 to 3 business days, allowing for proper rest and playtime. If you have a busy schedule, we offer an Early Drop-off / Late Pick-up add-on for a surcharge, subject to staff availability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- educate Booking CTA -->
+    <section style="background:var(--secondary);" class="animate-on-scroll">
+      <h2>Book a Consultation</h2>
+      <p class="section-subheading">Bring your child by the campus or request a call for a personalized consultation.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 32px;">
+        <a href="contact.html" class="btn btn-primary">Schedule a Tour</a>
+        <a href="contact.html" class="btn btn-outline">Contact Teacher</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; text-decoration: none;">
+                    <img src="assets/images/brand_logo.svg" alt="Brand Logo" style="height: 40px; width: auto; border-radius: 8px;">
+                    <span class="brand-name">Preschool</span>
+                </a>
+                <p style="font-size: 0.9rem; margin-bottom: 24px;">Fostering excellence for the Classroom since
+                    1998. Your destination for premium curriculums and expert programs.</p>
+                <div class="social-links" style="display: flex; gap: 15px;">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-x"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="pricing.html">Tuition Pricing</a></li>
+                    <li><a href="workshops.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact Us</h4>
+                <p style="font-size: 0.9rem;"><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> 123 Early Learning Way,
+                    Springfield, IL</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-envelope" style="margin-right: 8px;"></i>
+                    info@Preschool.com</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-phone" style="margin-right: 8px;"></i> (555) 123-4567</p>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 16px;">Subscribe for teaching tips and campus updates.</p>
+                <form action="#" style="display: flex; flex-direction: column; gap: 10px;">
+                    <input type="email" placeholder="Your Email"
+                        style="padding: 10px; border-radius: 8px; border: none; outline: none;">
+                    <button class="btn btn-primary" style="padding: 10px; font-size: 0.9rem;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Preschool Admissions Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Real-time educate Calculator Logic
+    const calcForm = document.getElementById('price-calc');
+    if (calcForm) {
+      const updatePrice = () => {
+        const child = document.getElementById('child-type').value;
+        const educate = document.getElementById('care-type').value;
+        const extra = document.getElementById('extra').value;
+        let price = 0;
+        
+        // Age Group Add-on
+        if (child === 'shortchild') price += 30;
+        if (child === 'longchild') price += 50;
+        if (child === 'half_day') price += 35;
+        if (child === 'full_day') price += 70;
+        
+        // educate Type
+        if (educate === 'child care') price += 45;
+        if (educate === 'art') price += 85;
+        if (educate === 'snap') price += 150;
+        if (educate === 'delam') price += 110;
+        if (educate === 'full_class') price += 180;
+        
+        // Extras
+        if (extra === 'tint') price += 30;
+        if (extra === 'carbon') price += 60;
+        if (extra === 'rush') price += 80;
+        
+        document.getElementById('calc-result').textContent = '$' + price;
+      };
+      calcForm.addEventListener('change', updatePrice);
+    }
+
+    // FAQ Accordion Toggle JS
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      question.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        // Close other items
+        faqItems.forEach(i => i.classList.remove('active'));
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
+
+
+

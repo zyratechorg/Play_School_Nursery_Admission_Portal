@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Preschool – Early Learning & Early Learning Gallery</title>
+  <meta name="description" content="Explore Preschool Teaching & Play Campus's gallery of premium early learning programs, play areas, and expert literacy and phonics programs.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark-mode.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <style>
+    /* Gallery Filter Toggles */
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 10px 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid var(--accent);
+      background: transparent;
+      color: var(--primary);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    body.dark-mode .filter-btn {
+      color: var(--white);
+    }
+
+    body.dark-mode .filter-btn:hover, body.dark-mode .filter-btn.active {
+      color: #fff;
+    }
+
+    /* ─── Gallery Grid ─── */
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gallery-item.hidden {
+      opacity: 0;
+      transform: scale(0.8) translateY(20px);
+      pointer-events: none;
+      display: none;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+      color: #fff;
+      padding: 16px;
+      font-size: .9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    @media(max-width:768px) {
+      .gallery-masonry {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Hide Art & Science Lab card at exactly 768px only */
+    @media (width: 768px) {
+      #art-science-lab {
+        display: none !important;
+      }
+    }
+
+    @media(max-width:480px) {
+      .gallery-masonry {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo-container" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <img src="assets/images/brand_logo.svg" alt="Brand Logo" style="height: 40px; width: auto; border-radius: 8px;">
+        <span class="brand-name">Preschool</span>
+      </a>
+    </div>
+    <nav class="header-center">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="home2.html" class="nav-link">Home 2</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Curriculum</a></li>
+        <li><a href="pricing.html" class="nav-link">Admissions</a></li>
+        <li><a href="workshops.html" class="nav-link">Events</a></li>
+        <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <a href="dashboard.html" class="icon-btn" title="Dashboard"><i class="fas fa-th-large"></i></a>
+      <button class="icon-btn" id="rtl-toggle" title="Toggle RTL">RTL</button>
+      <button class="icon-btn" id="theme-toggle" title="Toggle Theme"><i class="fas fa-moon theme-icon"></i></button>
+      <a href="login.html" class="btn btn-primary btn-login">Login</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="overlay"></div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="home2.html" class="nav-link">Home 2</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="services.html" class="nav-link">Curriculum</a>
+    <a href="pricing.html" class="nav-link">Admissions</a>
+    <a href="workshops.html" class="nav-link">Events</a>
+    <a href="gallery.html" class="nav-link active">Gallery</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <hr style="border-color:rgba(255,255,255,.15);">
+    <div class="mobile-controls-row">
+        <a href="dashboard.html" class="icon-btn" title="Dashboard"><i class="fas fa-th-large"></i></a>
+        <button class="icon-btn" id="mobile-rtl-toggle">RTL</button>
+        <button class="icon-btn" id="mobile-theme-toggle"><i class="fas fa-moon theme-icon"></i></button>
+    </div>
+    <a href="login.html" class="btn btn-primary" style="margin-top:8px;">Login</a>
+  </div>
+
+  <main>
+    <div class="page-hero about" style="background-image: url('assets/images/img17.png');">
+      <h1>child Gallery</h1>
+      <p>Premium curriculums and engaging activities. Take a look at our classrooms and happy students.</p>
+    </div>
+
+    <section class="animate-on-scroll">
+      <h2>Play School Gallery</h2>
+      <p class="section-subheading">A comprehensive gallery of our learning spaces, daily activities, and student milestones.</p>
+
+      <!-- Category Filter Toggles -->
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="all">Learning Programs</button>
+        <button class="filter-btn" data-filter="all">Preschool Activities</button>
+        <button class="filter-btn" data-filter="all">Classrooms</button>
+      </div>
+
+      <!-- Portfolio Masonry -->
+      <div class="gallery-masonry" id="gallery-grid">
+        <!-- classroom 1 -->
+        <div class="gallery-item fade-in" data-category="classrooms">
+          <img src="assets/images/img18.png" alt="Art & Music Room">
+          <div class="gallery-caption">Art & Music Room</div>
+        </div>
+
+        <!-- outdoor 1 -->
+        <div class="gallery-item fade-in" data-category="outdoor-play">
+          <img src="assets/images/img19.png" alt="Bright & Safe Classrooms">
+          <div class="gallery-caption">Bright & Safe Classrooms</div>
+        </div>
+
+        <!-- activities 1 -->
+        <div class="gallery-item fade-in" data-category="activities">
+          <img src="assets/images/preimages.jpg" alt="Activity Center">
+          <div class="gallery-caption">Activity Center</div>
+        </div>
+
+        <!-- classroom 2 -->
+        <div class="gallery-item fade-in" data-category="classrooms">
+          <img src="assets/images/preschool_arts_1786698985802.jpg" alt="Storytime Corner">
+          <div class="gallery-caption">Storytime Corner</div>
+        </div>
+
+        <!-- activities 2 -->
+        <div class="gallery-item fade-in" data-category="activities">
+          <img src="assets/images/preschool_hero_1786698426896.jpg" alt="Outdoor Playground">
+          <div class="gallery-caption">Outdoor Playground</div>
+        </div>
+
+        <!-- outdoor 2 -->
+        <div class="gallery-item fade-in" data-category="outdoor-play">
+          <img src="assets/images/preschool_outdoor_1786698471228.jpg" alt="Creative Art Works">
+          <div class="gallery-caption">Creative Art Works</div>
+        </div>
+
+        <!-- classroom 3 -->
+        <div class="gallery-item fade-in" data-category="classrooms">
+          <img src="assets/images/preschool_staff_1786699560011.jpg" alt="Creative Arts Gallery">
+          <div class="gallery-caption">Creative Arts Gallery</div>
+        </div>
+
+        <!-- activities 3 -->
+        <div class="gallery-item fade-in" data-category="activities">
+          <img src="assets/images/preschool_storytime_1786699121043.jpg" alt="Advanced Learning Programs">
+          <div class="gallery-caption">Advanced Learning Programs</div>
+        </div>
+
+        <!-- outdoor 3 -->
+        <div class="gallery-item fade-in" data-category="outdoor-play" id="art-science-lab">
+          <img src="assets/images/img1.png" alt="Art & Science Lab">
+          <div class="gallery-caption">Art & Science Lab</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; text-decoration: none;">
+                    <img src="assets/images/brand_logo.svg" alt="Brand Logo" style="height: 40px; width: auto; border-radius: 8px;">
+                    <span class="brand-name">Preschool</span>
+                </a>
+                <p style="font-size: 0.9rem; margin-bottom: 24px;">Fostering excellence for the Classroom since
+                    1998. Your destination for premium curriculums and expert programs.</p>
+                <div class="social-links" style="display: flex; gap: 15px;">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-x"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="pricing.html">Tuition Pricing</a></li>
+                    <li><a href="workshops.html">Events</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact Us</h4>
+                <p style="font-size: 0.9rem;"><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> 123 Early Learning Way,
+                    Springfield, IL</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-envelope" style="margin-right: 8px;"></i>
+                    info@Preschool.com</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-phone" style="margin-right: 8px;"></i> (555) 123-4567</p>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 16px;">Subscribe for teaching tips and campus updates.</p>
+                <form action="#" style="display: flex; flex-direction: column; gap: 10px;">
+                    <input type="email" placeholder="Your Email"
+                        style="padding: 10px; border-radius: 8px; border: none; outline: none;">
+                    <button class="btn btn-primary" style="padding: 10px; font-size: 0.9rem;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Preschool Admissions Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Dynamic Filter Script
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Toggle Active Button Class
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        // Filter Items
+        const filterValue = button.getAttribute('data-filter');
+
+        galleryItems.forEach(item => {
+          const itemCategory = item.getAttribute('data-category');
+
+          if (filterValue === 'all' || filterValue === itemCategory) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
+

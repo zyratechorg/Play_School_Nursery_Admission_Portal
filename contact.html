@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Preschool – Get a Quote or Book a Tour</title>
+  <meta name="description" content="Contact Play School & Nursery Admission Portal for customized tuition plans, preschool activities bookings, or to schedule a consultation with our master Teachers.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark-mode.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <style>
+    body { overflow-x: hidden; }
+
+
+    /* Contact Layout */
+    .contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:60px; max-width:1200px; margin:0 auto; }
+    @media(max-width:900px){ .contact-layout { grid-template-columns:1fr; } }
+
+    /* Form */
+    .contact-form-box { background:#fff; border-radius:var(--radius); padding:48px; box-shadow:var(--shadow); }
+    .form-group { margin-bottom:20px; }
+    .form-group label { display:block; font-weight:600; margin-bottom:8px; font-size:.95rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width:100%; padding:14px; border:2px solid #eee; border-radius:8px; font-size:1rem;
+      font-family:var(--font-body); transition:var(--transition);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline:none; border-color:var(--accent);
+    }
+    .form-group textarea { resize:vertical; min-height:180px; }
+    .form-group .error-msg { color:#e53e3e; font-size:.82rem; margin-top:6px; display:none; }
+    .form-group.invalid input, .form-group.invalid textarea { border-color:#e53e3e; }
+    .form-group.invalid .error-msg { display:block; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media(max-width:500px){ .form-row { grid-template-columns:1fr; } }
+
+    .file-upload { border:2px dashed #ccc; border-radius:8px; padding:28px; text-align:center; cursor:pointer; transition:var(--transition); }
+    .file-upload:hover { border-color:var(--accent); }
+    .file-upload i { font-size:2rem; color:var(--accent); }
+
+    /* Info Cards */
+    .info-col { display:flex; flex-direction:column; gap:24px; }
+    .info-card { background:#fff; border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); display:flex; gap:20px; align-items:flex-start; }
+    .info-icon { width:52px; height:52px; background:var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; flex-shrink:0; }
+    .info-text h4 { margin-bottom:4px; font-size:1rem; text-align:left; }
+    .info-text p { text-align:left; font-size:.9rem; color:var(--gray); margin:0; }
+
+    /* Map */
+    .map-placeholder { border-radius:var(--radius); height:300px; overflow:hidden; box-shadow:var(--shadow); }
+    .map-placeholder iframe { width:100%; height:100%; border:0; }
+
+    /* Social */
+    .info-col .social-links { display:flex; gap:16px; justify-content:center; margin-top:20px !important; }
+    .social-link { width:44px; height:44px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; transition:var(--transition); }
+    .social-link:hover { background:var(--primary); transform:translateY(-4px); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo-container" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <img src="assets/images/brand_logo.svg" alt="Brand Logo" style="height: 40px; width: auto; border-radius: 8px;">
+        <span class="brand-name">Preschool</span>
+      </a>
+    </div>
+    <nav class="header-center">
+      <ul class="nav-menu">
+        <li><a href="index.html"    class="nav-link">Home</a></li>
+        <li><a href="home2.html"    class="nav-link">Home 2</a></li>
+        <li><a href="about.html"    class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Curriculum</a></li>
+        <li><a href="pricing.html"  class="nav-link">Admissions</a></li>
+        <li><a href="workshops.html" class="nav-link">Events</a></li>
+        <li><a href="gallery.html"  class="nav-link">Gallery</a></li>
+        <li><a href="contact.html"  class="nav-link active">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <a href="dashboard.html" class="icon-btn" title="Dashboard"><i class="fas fa-th-large"></i></a>
+      <button class="icon-btn" id="rtl-toggle" title="Toggle RTL">RTL</button>
+      <button class="icon-btn" id="theme-toggle" title="Toggle Theme"><i class="fas fa-moon theme-icon"></i></button>
+      <a href="login.html" class="btn btn-primary btn-login">Login</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="overlay"></div>
+  <div class="mobile-nav">
+    <a href="index.html"    class="nav-link">Home</a>
+    <a href="home2.html"    class="nav-link">Home 2</a>
+    <a href="about.html"    class="nav-link">About</a>
+    <a href="services.html" class="nav-link">Curriculum</a>
+    <a href="pricing.html"  class="nav-link">Admissions</a>
+    <a href="workshops.html" class="nav-link">Events</a>
+    <a href="gallery.html"  class="nav-link">Gallery</a>
+    <a href="contact.html"  class="nav-link active">Contact</a>
+    <hr style="border-color:rgba(255,255,255,.15);">
+    <div class="mobile-controls-row">
+        <a href="dashboard.html" class="icon-btn" title="Dashboard"><i class="fas fa-th-large"></i></a>
+        <button class="icon-btn" id="mobile-rtl-toggle">RTL</button>
+        <button class="icon-btn" id="mobile-theme-toggle"><i class="fas fa-moon theme-icon"></i></button>
+    </div>
+    <a href="login.html" class="btn btn-primary" style="margin-top:8px;">Login</a>
+  </div>
+
+  <main>
+    <div class="page-hero contact" style="background-image: url('assets/images/preschool_outdoor_1786698471228.jpg'); background-position: center;">
+      <h1>Contact Us</h1>
+      <p>Start Your Journey. Whether it's a new enrollment or a simple inquiry, we're ready to help.</p>
+      
+    </div>
+
+    <section>
+      <h2>Get in Touch</h2>
+      <p class="section-subheading">Whether you need a tour, a quote, or just want to talk education — we're here.</p>
+
+      <div class="contact-layout" style="margin-top:48px;">
+
+        <!-- Contact Form (Formspree / Netlify ready) -->
+        <div class="contact-form-box fade-in">
+          <h3 style="text-align:center;margin-bottom:32px;">Send a Message</h3>
+          <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+            <div class="form-row">
+              <div class="form-group" id="grp-name">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" placeholder="Jake Moreno">
+                <div class="error-msg">Please enter your full name.</div>
+              </div>
+              <div class="form-group" id="grp-email">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com">
+                <div class="error-msg">Please enter a valid email.</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="service">Service Needed</label>
+                <select id="service" name="service">
+                  <option value="">-- Select a Service --</option>
+                  <option>Personalized Early Learning</option>
+                  <option>Preschool Activities</option>
+                  <option>Daycare Service</option>
+                  <option>Play Area Consultation</option>
+                  <option>General Consultation</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="child_age">Child's Age</label>
+                <select id="child_age" name="child_age">
+                  <option value="">-- Select Age --</option>
+                  <option>Under 2 Years</option>
+                  <option>2 - 3 Years</option>
+                  <option>3 - 4 Years</option>
+                  <option>4 - 5 Years</option>
+                  <option>5+ Years</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" id="grp-message">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" placeholder="Describe your child and what you're looking for in a preschool..."></textarea>
+              <div class="error-msg">Please describe what you need.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;font-size:1rem;">
+              <i class=""></i> Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Info Column -->
+        <div class="info-col fade-in">
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="info-text">
+              <h4>Campus Location</h4>
+              <p>123 Early Learning Way, Springfield, IL 62704</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="info-text">
+              <h4>Phone</h4>
+              <p>(555) 123-4567</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <div class="info-text">
+              <h4>Email</h4>
+              <p>info@Preschool.com</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-clock"></i></div>
+            <div class="info-text">
+              <h4>Hours</h4>
+              <p>Mon – Sat: 8am – 6pm<br>Sun: By Appointment</p>
+            </div>
+          </div>
+
+          <!-- Image Placeholder -->
+          <div class="map-placeholder">
+            <img 
+              src="assets/images/contact_img_2.png" 
+              alt="Play School Activities"
+              style="width: 100%; height: auto; border-radius: 12px; display: block;">
+          </div>
+
+          <!-- Social Links -->
+          <div style="text-align:center;">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="social-link" aria-label="Apple"><i class="fab fa-apple"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Google Map Section -->
+    <section style="padding: 0; line-height: 0; margin-top: 60px;">
+      <iframe 
+        src="https://maps.google.com/maps?q=Springfield,%20IL&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+        width="100%" 
+        height="450" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </section>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; text-decoration: none;">
+                    <img src="assets/images/brand_logo.svg" alt="Brand Logo" style="height: 40px; width: auto; border-radius: 8px;">
+                    <span class="brand-name">Preschool</span>
+                </a>
+                <p style="font-size: 0.9rem; margin-bottom: 24px;">Fostering excellence for the Classroom since
+                    1998. Your destination for premium curriculums and expert programs.</p>
+                <div class="social-links" style="display: flex; gap: 15px;">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-x"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="pricing.html">Tuition Pricing</a></li>
+                    <li><a href="workshops.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact Us</h4>
+                <p style="font-size: 0.9rem;"><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> 123 Early Learning Way,
+                    Springfield, IL</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-envelope" style="margin-right: 8px;"></i>
+                    info@Preschool.com</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-phone" style="margin-right: 8px;"></i> (555) 123-4567</p>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 16px;">Subscribe for teaching tips and campus updates.</p>
+                <form action="#" style="display: flex; flex-direction: column; gap: 10px;">
+                    <input type="email" placeholder="Your Email"
+                        style="padding: 10px; border-radius: 8px; border: none; outline: none;">
+                    <button class="btn btn-primary" style="padding: 10px; font-size: 0.9rem;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Preschool Admissions Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Contact form validation
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const fields = [
+        { id:'name', grp:'grp-name', check: v => v.trim().length > 1 },
+        { id:'email', grp:'grp-email', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+        { id:'message', grp:'grp-message', check: v => v.trim().length > 10 },
+      ];
+
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        const grp = document.getElementById(f.grp);
+        if (!f.check(el.value)) {
+          grp.classList.add('invalid'); valid = false;
+        } else {
+          grp.classList.remove('invalid');
+        }
+      });
+
+      if (valid) {
+        alert('Message sent! We\'ll be in touch within 24 hours.');
+        this.reset();
+      }
+    });
+
+
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
