@@ -114,7 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updatePrice(); // Run once initially
     }
 
-    // --- Back to Top Dynamic Implementation ---
     const backToTopBtn = document.createElement('button');
     backToTopBtn.className = 'back-to-top';
     backToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';

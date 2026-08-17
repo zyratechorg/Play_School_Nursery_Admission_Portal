@@ -74,7 +74,7 @@ body.dark-mode .sidebar-search input {
 }
 
 body.dark-mode .form-group label {
-    color: var(--secondary);
+    color: #CBD5E1;
 }
 
 body.dark-mode .mobile-nav {
@@ -190,7 +190,7 @@ body.dark-mode .milestone-section h2 {
 }
 
 body.dark-mode .cta2 p {
-    color: var(--secondary) !important;
+    color: #CBD5E1 !important;
 }
 
 /* --- Added Premium Dark Mode Fixes --- */

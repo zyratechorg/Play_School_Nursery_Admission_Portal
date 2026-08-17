@@ -8,7 +8,7 @@
 
 :root {
     --primary: #1E3A8A; /* Soft Navy */
-    --secondary: #FEF08A; /* Playful Yellow */
+    --secondary: #F1F5F9; /* Subtle Light Gray */
     --accent: #F97316; /* Warm Orange */
     --bg-light: #F8FAFC;
     --bg-dark: #0F172A;
@@ -435,7 +435,7 @@ select {
 .hero p,
 .hero2 p,
 .page-hero p {
-    color: var(--secondary);
+    color: #F1F5F9;
     font-size: 1.15rem;
     max-width: 650px;
     margin: 0 auto 32px;
@@ -498,6 +498,7 @@ select {
 }
 
 .page-hero.about {
+    background-image: url('../images/about_hero_bg.jpg');
     background-color: #1a1a1a;
 }
 
@@ -1189,11 +1190,15 @@ footer {
     }
 
     .hero-btns .btn {
-        width: auto !important;
-        min-width: 170px !important;
-        max-width: 220px !important;
+        width: 220px !important;
+        max-width: 100% !important;
+        height: 42px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
         font-size: 0.78rem !important;
-        padding: 8px 16px !important;
+        padding: 0 12px !important;
+        box-sizing: border-box !important;
     }
 
     .price, 
@@ -1271,9 +1276,13 @@ footer {
     opacity: 0;
     visibility: hidden;
     transition: var(--transition);
-    z-index: 1000;
     border: none;
     outline: none;
+}
+
+.back-to-top i {
+    font-size: 1.25rem;
+    color: #ffffff !important;
 }
 
 .back-to-top.show {
@@ -1472,6 +1481,16 @@ footer {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
+}
+
+.pricing-cards-col .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.pricing-cards-col .card .btn {
+    margin-top: auto;
 }
 
 .pricing-calculator-col {

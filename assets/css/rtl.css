@@ -243,28 +243,47 @@ body[dir="rtl"] {
 
 /* Timeline Process Steps Mirroring */
 [dir="rtl"] .timeline::before {
-    left: auto !important;
-    right: 24px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
 }
 
-[dir="rtl"] .timeline-item {
-    padding-left: 0 !important;
-    padding-right: 64px !important;
+[dir="rtl"] .tl-dot {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+}
+
+[dir="rtl"] .tl-content {
     text-align: right !important;
 }
 
-[dir="rtl"] .timeline-badge {
-    left: auto !important;
-    right: 12px !important;
-}
-
-[dir="rtl"] .timeline-content {
+[dir="rtl"] .tl-content h3,
+[dir="rtl"] .tl-content p {
     text-align: right !important;
 }
 
-[dir="rtl"] .timeline-content h3,
-[dir="rtl"] .timeline-content p {
-    text-align: right !important;
+@media (max-width: 768px) {
+    [dir="rtl"] .timeline::before {
+        left: auto !important;
+        right: 24px !important;
+        transform: none !important;
+    }
+
+    [dir="rtl"] .tl-dot {
+        left: auto !important;
+        right: 0 !important;
+        transform: none !important;
+    }
+
+    [dir="rtl"] .tl-item {
+        justify-content: flex-start !important;
+    }
+
+    [dir="rtl"] .tl-content {
+        width: calc(100% - 70px) !important;
+        text-align: right !important;
+    }
 }
 
 /* Pricing Page Lists & Bullets */
