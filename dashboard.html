@@ -135,22 +135,6 @@
             align-items: center;
             gap: 16px;
         }
-        .action-icon {
-            background: var(--portal-card);
-            border: 1px solid var(--portal-border);
-            color: var(--portal-text);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .action-icon:hover {
-            background: #2A2A2A;
-        }
         .user-avatar {
             width: 40px;
             height: 40px;
@@ -384,10 +368,10 @@
 
         @media (max-width: 480px) {
             /* Make buttons smaller instead of hiding them */
-            .action-icon { width: 30px !important; height: 30px !important; }
-            .action-icon svg { width: 14px !important; height: 14px !important; }
+            .icon-btn { width: 30px !important; height: 30px !important; }
+            .icon-btn svg { width: 14px !important; height: 14px !important; }
             .user-avatar { width: 30px !important; height: 30px !important; }
-            #rtlToggle { font-size: 14px !important; }
+            #rtl-toggle { font-size: 14px !important; }
             
             /* Hide H1 to save space */
             .dashboard-navbar h1 { display: none !important; }
@@ -449,16 +433,16 @@
         <!-- Main Area -->
         <div class="dashboard-main-area">
             <nav class="dashboard-navbar">
-                <button class="mobile-menu-toggle action-icon" id="dashboardMenuToggle" aria-label="Toggle Menu" style="display: none;">☰</button>
+                <button class="mobile-menu-toggle icon-btn" id="dashboardMenuToggle" aria-label="Toggle Menu" style="display: none;">☰</button>
                 <h1>Parent Portal</h1>
                 <div class="nav-actions">
-                    <button class="action-icon" aria-label="Notifications">
+                    <button class="icon-btn" aria-label="Notifications">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                     </button>
-                    <button id="themeToggle" class="action-icon" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
+                        <i class="fas fa-moon theme-icon" style="font-size: 18px;"></i>
                     </button>
-                    <button id="rtlToggle" class="action-icon" aria-label="Toggle RTL" title="Toggle RTL">⇄</button>
+                    <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
                     <div class="user-avatar"></div>
                 </div>
             </nav>

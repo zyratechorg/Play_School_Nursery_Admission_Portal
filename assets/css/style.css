@@ -416,7 +416,9 @@ select {
 }
 
 .page-hero {
-    min-height: 72vh;
+    min-height: 50vh;
+    padding-top: 150px;
+    padding-bottom: 80px;
 }
 
 /* Removed hero diagonal clip-path for professional rectangular look */
@@ -507,9 +509,6 @@ select {
 }
 
 .page-hero.contact {
-    min-height: 50vh !important;
-    padding-top: 150px !important;
-    padding-bottom: 80px !important;
     background-size: cover;
     background-position: center;
     background-color: #1a1a1a;
